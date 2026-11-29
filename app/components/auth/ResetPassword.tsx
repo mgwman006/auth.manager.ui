@@ -43,9 +43,8 @@ export default function ResetPassword() {
         return () => clearInterval(timer);
     }, [cooldown]);
 
-    const handleRequestReset = async () => {
+    const handleRequestReset = async (values: { phoneNumber: string }) => {
         setLoading(true);
-        const values = requestForm.getFieldsValue();
         const targetPhone = values.phoneNumber;
         try {
             await authApi.requestPasswordReset({ phoneNumber: targetPhone });
@@ -80,10 +79,9 @@ export default function ResetPassword() {
         }
     };
 
-    const handleResetPassword = async () => {
+    const handleResetPassword = async (values: { code: string; newPassword: string }) => {
         if (!phoneNumber) return;
         setLoading(true);
-        const values = resetForm.getFieldsValue();
         try {
             await authApi.resetPassword({
                 phoneNumber,
@@ -122,6 +120,7 @@ export default function ResetPassword() {
                                 Enter your phone number to receive a 6-digit password reset code.
                             </Typography.Paragraph>
                             <Form
+                                key="request-form"
                                 size="large"
                                 layout="vertical"
                                 form={requestForm}
@@ -167,6 +166,7 @@ export default function ResetPassword() {
                                 Enter the 6-digit code sent to <strong>{phoneNumber}</strong> and choose a new password.
                             </Typography.Paragraph>
                             <Form
+                                key="reset-form"
                                 size="large"
                                 layout="vertical"
                                 form={resetForm}
