@@ -14,6 +14,7 @@ export default function Refister()
     const [notificationApi, notificationContextHolder] = notification.useNotification();
     const [loading,setLoading] = useState(false);
     const navigate = useNavigate();
+    const { dispatch } = useAccount();
 
     const handleRegister = async () =>
     {
@@ -26,7 +27,10 @@ export default function Refister()
                 passWord: values.passWord
             };
             const response = await authApi.register(request);
-            navigate("/");
+            dispatch({ type: "FETCH_SUCCESS", payload: response });
+            navigate("/verify-otp", {
+                state: { phoneNumber: response.phoneNumber ?? request.phoneNumber },
+            });
             
         }
         catch(error)

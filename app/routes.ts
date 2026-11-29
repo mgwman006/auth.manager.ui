@@ -3,6 +3,7 @@ import Auth from "./components/auth/Auth";
 import LogIn from "./components/auth/LogIn";
 import Register from "./components/auth/Register";
 import UserProfile from "./components/auth/UserProfile";
+import VerifyOtp from "./components/auth/VerifyOtp";
 
 const routes = [
   {
@@ -20,6 +21,10 @@ const routes = [
       {
         path:"register",
         Component: Register
+      },
+      {
+        path:"verify-otp",
+        Component: VerifyOtp
       },
       {
         path:"user",
