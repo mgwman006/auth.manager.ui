@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { AccountAction, AccountAuthRequestDTO, AccountAuthResponseDTO, AccountCreateDto, AccountDetailsDto, ApiError, ApiResponse, UserCreateRequestDto, UserDetailsDTO } from '../types/types';
+import { AccountAction, AccountAuthRequestDTO, AccountAuthResponseDTO, AccountCreateDto, AccountDetailsDto, ApiError, ApiResponse, SendOtpRequestDTO, UserCreateRequestDto, UserDetailsDTO, VerifyOtpRequestDTO } from '../types/types';
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -66,6 +66,14 @@ export const authApi = {
   },
   register: async (request: AccountCreateDto) => {
     const res =  await apiClient.post<ApiResponse<AccountDetailsDto>>(`/auth/account`,request);
+    return handleResponse(res.data);
+  },
+  sendOtp: async (request: SendOtpRequestDTO) => {
+    const res = await apiClient.post<ApiResponse<void>>(`/auth/otp`, request);
+    return handleResponse(res.data);
+  },
+  verifyOtp: async (request: VerifyOtpRequestDTO) => {
+    const res = await apiClient.post<ApiResponse<void>>(`/auth/otp/verify`, request);
     return handleResponse(res.data);
   }
 };

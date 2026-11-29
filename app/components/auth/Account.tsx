@@ -38,6 +38,12 @@ export default function Account()
             const values = form.getFieldsValue();
             const response = await authApi.getAccount(values.phoneNumber);
             dispatch({type: "FETCH_SUCCESS",payload: response});
+            if (!response.phoneNumberVerified) {
+                navigate("verify-otp", {
+                    state: { phoneNumber: response.phoneNumber },
+                });
+                return;
+            }
             navigate('login');
         } 
         catch (error:any) 
