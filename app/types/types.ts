@@ -9,8 +9,10 @@ export interface AccountDetailsDto {
   phoneNumber: string;
   email: string;
   enabled: boolean;
-  userDetails: UserDetailsDTO,
-  token: string
+  phoneNumberVerified: boolean;
+  emailVerified: boolean;
+  userDetails?: UserDetailsDTO;
+  token?: string;
 }
 
 // types/api.ts
@@ -74,6 +76,17 @@ export interface AccountCreateDto
 { 
   phoneNumber:string;
   passWord:string
+}
+
+export interface SendOtpRequestDTO
+{
+  phoneNumber: string;
+}
+
+export interface VerifyOtpRequestDTO
+{
+  phoneNumber: string;
+  code: string;
 }
 
 export interface UserDetailsDTO
