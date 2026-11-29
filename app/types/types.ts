@@ -89,6 +89,13 @@ export interface VerifyOtpRequestDTO
   code: string;
 }
 
+export interface ResetPasswordRequestDTO
+{
+  phoneNumber: string;
+  code: string;
+  newPassword: string;
+}
+
 export interface UserDetailsDTO
 {
   id:number,

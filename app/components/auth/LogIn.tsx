@@ -87,14 +87,21 @@ export default function LogIn()
                             <Input prefix={<LockOutlined />} type="password" placeholder="Password" />
                         </Form.Item>
 
-                        {/* <Form.Item>
-                            <Flex justify="space-between" align="center">
-                            <Form.Item name="remember" valuePropName="checked" noStyle>
-                                <Checkbox>Remember me</Checkbox>
-                            </Form.Item>
-                            <a href="">Forgot password</a>
+                        <Form.Item>
+                            <Flex justify="flex-end" align="center">
+                                <Button
+                                    type="link"
+                                    style={{ padding: 0 }}
+                                    onClick={() =>
+                                        navigate("/reset-password", {
+                                            state: { phoneNumber: state.accountDetails?.phoneNumber },
+                                        })
+                                    }
+                                >
+                                    Forgot password?
+                                </Button>
                             </Flex>
-                        </Form.Item> */}
+                        </Form.Item>
 
                         <Form.Item>
                             <Button block type="primary" htmlType="submit" disabled={loading}>
